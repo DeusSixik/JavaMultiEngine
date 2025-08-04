@@ -1,0 +1,30 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'dev.behindthescenery'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    implementation "org.jcuda:jcuda-natives:12.6.0:windows-x86_64"
+    implementation name: 'jcuda-12.6.0'
+    implementation 'com.lmax:disruptor:4.0.0'
+
+}
+
+test {
+    useJUnitPlatform()
+}
